@@ -1,0 +1,302 @@
+.breach-snooze-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.breach-snooze-dialog {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.breach-snooze-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.breach-snooze-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.breach-snooze-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.breach-snooze-close:hover {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.breach-snooze-company {
+  padding: 16px 20px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.company-label {
+  font-weight: 500;
+  color: #666;
+  margin-right: 8px;
+}
+
+.company-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 16px;
+}
+
+.breach-snooze-options {
+  padding: 20px;
+}
+
+.snooze-option-label {
+  display: block;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.snooze-options-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.snooze-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+}
+
+.snooze-option:hover {
+  border-color: #4CAF50;
+  background-color: #f8fdf8;
+}
+
+.snooze-option.selected {
+  border-color: #4CAF50;
+  background-color: #e8f5e9;
+}
+
+.snooze-option input[type="radio"] {
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.snooze-option-text {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+.custom-datetime-inputs {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  display: flex;
+  gap: 16px;
+}
+
+.datetime-input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.datetime-input-group label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.custom-date-input,
+.custom-time-input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.custom-date-input:focus,
+.custom-time-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.breach-snooze-note {
+  padding: 0 20px 20px;
+  position: relative;
+}
+
+.breach-snooze-note label {
+  display: block;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.snooze-note-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 60px;
+  transition: border-color 0.2s;
+}
+
+.snooze-note-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.note-char-count {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  font-size: 11px;
+  color: #999;
+  background: white;
+  padding: 0 4px;
+}
+
+.breach-snooze-error {
+  margin: 0 20px 16px;
+  padding: 12px;
+  background-color: #ffebee;
+  color: #c62828;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breach-snooze-actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid #e0e0e0;
+  background-color: #f8f9fa;
+  border-radius: 0 0 12px 12px;
+}
+
+.breach-snooze-cancel,
+.breach-snooze-confirm {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.breach-snooze-cancel {
+  background-color: white;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.breach-snooze-cancel:hover {
+  background-color: #f5f5f5;
+  border-color: #999;
+}
+
+.breach-snooze-confirm {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.breach-snooze-confirm:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+.breach-snooze-confirm:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .breach-snooze-dialog {
+    width: 95%;
+    margin: 10px;
+  }
+  
+  .custom-datetime-inputs {
+    flex-direction: column;
+  }
+  
+  .breach-snooze-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,1 @@
+export { MAUTrend } from './MAUTrend';

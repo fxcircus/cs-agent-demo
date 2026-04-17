@@ -1,0 +1,288 @@
+.mau-trend-container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8e8e8;
+}
+
+.mau-trend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.mau-trend-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.export-icon-btn {
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.export-icon-btn:hover {
+  background: #e8e8e8;
+  border-color: #d0d0d0;
+  transform: scale(1.05);
+}
+
+.export-icon-btn::after {
+  content: 'Export Trend Data';
+  position: absolute;
+  top: -35px;
+  right: 0;
+  background: #333;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: normal;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.export-icon-btn:hover::after {
+  opacity: 1;
+}
+
+.mau-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 1024px) {
+  .mau-statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .stat-card.mom-trends-card {
+    grid-column: span 2;
+  }
+}
+
+.stat-card {
+  background: #f8f9fa;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.stat-value.growth-positive {
+  color: #28a745;
+}
+
+.stat-value.growth-negative {
+  color: #dc3545;
+}
+
+/* MoM Trends Table Card */
+.stat-card.mom-trends-card {
+  grid-column: span 2;
+  padding: 15px;
+}
+
+.mom-trends-table {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.mom-trend-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+  flex: 1;
+  min-width: 0;
+}
+
+.mom-period {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.mom-value {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mom-value.growth-positive {
+  color: #28a745;
+}
+
+.mom-value.growth-negative {
+  color: #dc3545;
+}
+
+.chart-container {
+  margin: 20px 0;
+  padding: 10px;
+  background: #fafafa;
+  border-radius: 6px;
+  position: relative;
+}
+
+/* Removed old export button styles - now using icon button in header */
+
+.loading-message,
+.error-message {
+  padding: 20px;
+  text-align: center;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+.loading-message {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.error-message {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* Breach status indicator */
+.mau-breach-status {
+  margin-top: 5px;
+}
+
+.breach-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.breach-badge.breaching {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+.breach-badge.within {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+/* Mock data indicator */
+.mock-data-indicator {
+  background: #fff3cd;
+  color: #856404;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #ffeaa7;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Copied notification */
+.copied-notification {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1000;
+  animation: fadeInOut 2s ease-in-out;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mau-statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .mom-trends-table {
+    flex-direction: column;
+  }
+  
+  .mom-trend-row {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .mom-period {
+    margin-bottom: 0;
+  }
+  
+  .trend-actions {
+    flex-direction: column;
+  }
+  
+  .export-btn,
+  .refresh-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,97 @@
+.hubspot-connect {
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin: 20px 0;
+  background-color: #fff;
+}
+
+.hubspot-loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.hubspot-connected .connection-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #28a745;
+}
+
+.status-icon {
+  font-size: 24px;
+}
+
+.account-info {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.account-info p {
+  margin: 8px 0;
+  color: #333;
+  font-size: 14px;
+}
+
+.account-info strong {
+  color: #555;
+  margin-right: 5px;
+}
+
+.disconnect-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.disconnect-btn:hover {
+  background: #c82333;
+}
+
+.hubspot-disconnected .connection-prompt {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.connection-prompt h3 {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 20px;
+}
+
+.connection-prompt p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.connect-btn {
+  background: #ff7a59;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.connect-btn:hover:not(:disabled) {
+  background: #ff5c3a;
+}
+
+.connect-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

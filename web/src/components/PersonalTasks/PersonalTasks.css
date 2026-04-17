@@ -1,0 +1,392 @@
+.personal-tasks-container {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.personal-tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.personal-tasks-header h3 {
+  margin: 0;
+  color: #2d3748;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.personal-tasks-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-count-badge {
+  background: #edf2f7;
+  color: #4a5568;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.import-export-btn {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.import-export-btn:hover {
+  background: #f7fafc;
+  border-color: #cbd5e0;
+}
+
+.add-personal-task-btn {
+  background: #48bb78;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-personal-task-btn:hover {
+  background: #38a169;
+  transform: translateY(-1px);
+}
+
+/* Import/Export Panel */
+.import-export-panel {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.import-export-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.export-btn,
+.import-btn {
+  background: white;
+  border: 1px solid #cbd5e0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.export-btn:hover,
+.import-btn:hover {
+  background: #edf2f7;
+  border-color: #a0aec0;
+}
+
+/* Add Task Form */
+.add-task-form {
+  background: #fefce8;
+  border: 1px solid #fef3c7;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.add-task-form textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px;
+  border: 1px solid #fbbf24;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  background: white;
+}
+
+.add-task-form textarea:focus {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+}
+
+.form-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.save-btn,
+.cancel-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-btn {
+  background: #4299e1;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #3182ce;
+}
+
+.cancel-btn {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+
+.cancel-btn:hover {
+  background: #cbd5e0;
+}
+
+/* Personal Tasks Grid - Sticky Notes Style */
+.personal-tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.personal-task-card {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #fbbf24;
+  border-radius: 4px;
+  padding: 12px;
+  position: relative;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.personal-task-card:hover {
+  transform: translateY(-2px) rotate(0.5deg);
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.personal-task-card.completed {
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  border-color: #a5b4fc;
+  opacity: 0.8;
+}
+
+/* Task Content */
+.task-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.task-checkbox {
+  margin-top: 2px;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.task-content span {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #1a202c;
+  word-wrap: break-word;
+}
+
+.task-content span.completed {
+  text-decoration: line-through;
+  color: #718096;
+}
+
+/* Task Footer */
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.task-date {
+  font-size: 11px;
+  color: #718096;
+}
+
+.task-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.edit-task-btn,
+.delete-task-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px;
+  opacity: 0.7;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.edit-task-btn:hover,
+.delete-task-btn:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Edit Mode */
+.task-edit-mode {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.task-edit-mode textarea {
+  flex: 1;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #fbbf24;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  background: white;
+  min-height: 60px;
+}
+
+.task-edit-mode textarea:focus {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+}
+
+.task-edit-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+.save-edit-btn,
+.cancel-edit-btn {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-edit-btn {
+  background: #48bb78;
+  color: white;
+}
+
+.save-edit-btn:hover {
+  background: #38a169;
+}
+
+.cancel-edit-btn {
+  background: #fc8181;
+  color: white;
+}
+
+.cancel-edit-btn:hover {
+  background: #f56565;
+}
+
+/* Completed Tasks Section */
+.completed-tasks-section {
+  margin-top: 20px;
+}
+
+.completed-tasks-header {
+  cursor: pointer;
+  padding: 10px;
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+  transition: background 0.2s;
+}
+
+.completed-tasks-header:hover {
+  background: #edf2f7;
+}
+
+.completed-tasks-section[open] .completed-tasks-header {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: none;
+  background: #edf2f7;
+}
+
+.personal-tasks-grid.completed {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-top: none;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  padding: 16px;
+  margin-top: 0;
+}
+
+/* No Tasks Message */
+.no-personal-tasks {
+  text-align: center;
+  padding: 40px 20px;
+  color: #718096;
+}
+
+.no-personal-tasks p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.no-personal-tasks .hint {
+  font-size: 12px;
+  color: #a0aec0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .personal-tasks-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .personal-tasks-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+}

@@ -1,0 +1,495 @@
+.task-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  width: 100%;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.task-card.expanded {
+  min-height: 400px;
+}
+
+.task-card-header {
+  padding: 16px 20px;
+  background: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background 0.2s;
+}
+
+.task-card-header h4 {
+  margin: 0 0 8px 0;
+  color: #2d3748;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.client-name-link {
+  cursor: pointer;
+  transition: color 0.2s;
+  display: inline-block;
+}
+
+.client-name-link:hover {
+  color: #4299e1;
+  text-decoration: underline;
+}
+
+.task-card-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.health-badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.health-good {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.health-warning {
+  background: #fed7d7;
+  color: #742a2a;
+}
+
+.health-critical {
+  background: #feb2b2;
+  color: #742a2a;
+}
+
+.arr-value {
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.task-count {
+  background: #4299e1;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.expand-icon-inline {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #718096;
+  font-size: 10px;
+  transition: transform 0.2s;
+}
+
+.task-preview.clickable:hover .expand-icon-inline {
+  transform: translateY(-50%) translateX(2px);
+}
+
+.task-card-content {
+  padding: 0;
+}
+
+.task-preview {
+  padding: 12px 20px;
+  position: relative;
+}
+
+.task-preview.clickable {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.task-preview.clickable:hover {
+  background: #f7fafc;
+}
+
+.task-preview-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.task-description-preview {
+  color: #4a5568;
+  font-size: 14px;
+  line-height: 1.5;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.task-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item.preview {
+  border: none;
+  padding: 0;
+}
+
+.task-content {
+  color: #2d3748;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.more-tasks {
+  margin-top: 8px;
+  color: #718096;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.task-actions {
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.task-actions-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.collapse-btn {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  color: #718096;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.collapse-btn:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.hubspot-link-small {
+  color: #ff7a59;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.hubspot-link-small:hover {
+  color: #ff5733;
+  text-decoration: underline;
+}
+
+.add-task-btn {
+  padding: 6px 12px;
+  background: #48bb78;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-task-btn:hover:not(:disabled) {
+  background: #38a169;
+  transform: translateY(-1px);
+}
+
+.add-task-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.add-task-form, .edit-task-form {
+  padding: 16px 20px;
+  background: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.add-task-form textarea,
+.edit-task-form textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.add-task-form textarea:focus,
+.edit-task-form textarea:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.form-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.save-btn, .cancel-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-btn {
+  background: #4299e1;
+  color: white;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: #3182ce;
+}
+
+.save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: #cbd5e0;
+}
+
+.task-list-full {
+  padding: 16px 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.task-meta {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-date {
+  color: #718096;
+  font-size: 12px;
+}
+
+.task-actions-inline {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn, .delete-btn, .done-btn {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-btn:hover:not(:disabled) {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #fff5f5;
+  border-color: #feb2b2;
+}
+
+.done-btn:hover:not(:disabled) {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.edit-btn:disabled, .delete-btn:disabled, .done-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.no-tasks-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #718096;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* HTML Content Styling for Tasks */
+.task-html-content {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2d3748;
+}
+
+.task-html-content h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.task-html-content h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 16px 0 8px 0;
+}
+
+.task-html-content h3,
+.task-html-content h4,
+.task-html-content h5,
+.task-html-content h6 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 12px 0 6px 0;
+}
+
+.task-html-content p {
+  margin: 8px 0;
+}
+
+.task-html-content strong,
+.task-html-content b {
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.task-html-content em,
+.task-html-content i {
+  font-style: italic;
+}
+
+.task-html-content ul,
+.task-html-content ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.task-html-content li {
+  margin: 4px 0;
+}
+
+.task-html-content a {
+  color: #4299e1;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.task-html-content a:hover {
+  text-decoration: underline;
+  color: #3182ce;
+}
+
+.task-html-content br {
+  display: block;
+  margin: 4px 0;
+  content: "";
+}
+
+/* Priority color coding */
+.task-html-content span[style*="color: #10b981"] {
+  padding: 3px 8px;
+  background: #d1fae5;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  margin: 2px 0;
+}
+
+.task-html-content span[style*="color: #f59e0b"] {
+  padding: 3px 8px;
+  background: #fed7aa;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  margin: 2px 0;
+}
+
+.task-html-content span[style*="color: #ef4444"] {
+  padding: 3px 8px;
+  background: #fee2e2;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  margin: 2px 0;
+}
+
+.task-html-content span[style*="color: #dc2626"] {
+  padding: 3px 8px;
+  background: #fecaca;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-block;
+  margin: 2px 0;
+}
+
+/* Compact layout for task cards */
+.task-card .task-html-content h1 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.task-card .task-html-content h2 {
+  font-size: 14px;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.task-card .task-html-content p {
+  margin: 6px 0;
+}
+
+/* Ensure proper spacing in task list */
+.task-list-full .task-item {
+  padding: 16px 0;
+}
+
+.task-list-full .task-item:first-child {
+  padding-top: 0;
+}
+
+.task-list-full .task-html-content {
+  margin-bottom: 8px;
+}

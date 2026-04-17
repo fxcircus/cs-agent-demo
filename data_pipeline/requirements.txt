@@ -1,0 +1,2 @@
+# The demo pipeline has zero runtime dependencies — only stdlib. The production
+# pipeline uses mysql-connector-python, snowflake-connector-python, and python-dotenv.

@@ -1,0 +1,163 @@
+.breach-status {
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.breach-status.active {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+}
+
+.breach-status.ignored {
+  background: #F0FDF4;
+  border: 1px solid #86EFAC;
+}
+
+.breach-status.snoozed {
+  background: #EFF6FF;
+  border: 1px solid #93C5FD;
+}
+
+.breach-status-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.breach-status-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.breach-icon {
+  font-size: 20px;
+}
+
+.breach-text {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.breach-status.active .breach-text {
+  color: #DC2626;
+}
+
+.breach-status.ignored .breach-text {
+  color: #16A34A;
+}
+
+.breach-status.snoozed .breach-text {
+  color: #2563EB;
+}
+
+.breach-company {
+  color: #666;
+  font-size: 14px;
+}
+
+.breach-toggle-btn {
+  padding: 8px 16px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.breach-toggle-btn.mark {
+  background: #10B981;
+  color: white;
+}
+
+.breach-toggle-btn.mark:hover:not(:disabled) {
+  background: #059669;
+}
+
+.breach-toggle-btn.snooze {
+  background: #3B82F6;
+  color: white;
+}
+
+.breach-toggle-btn.snooze:hover:not(:disabled) {
+  background: #2563EB;
+}
+
+.breach-toggle-btn.unmark {
+  background: #F59E0B;
+  color: white;
+}
+
+.breach-toggle-btn.unmark:hover:not(:disabled) {
+  background: #D97706;
+}
+
+.breach-toggle-btn.unsnooze {
+  background: #EF4444;
+  color: white;
+}
+
+.breach-toggle-btn.unsnooze:hover:not(:disabled) {
+  background: #DC2626;
+}
+
+.breach-toggle-btn:disabled {
+  background: #9CA3AF;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.breach-ignored-note {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 5px;
+  font-size: 13px;
+  color: #666;
+  font-style: italic;
+}
+
+.breach-snoozed-note {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 5px;
+  font-size: 13px;
+  color: #666;
+}
+
+.snooze-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.snooze-note {
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-style: italic;
+}
+
+.snooze-note-label {
+  font-weight: 600;
+  color: #333;
+  font-style: normal;
+  margin-right: 4px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .breach-status-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .breach-toggle-btn {
+    width: 100%;
+  }
+}

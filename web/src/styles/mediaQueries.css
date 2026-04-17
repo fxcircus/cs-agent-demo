@@ -1,0 +1,561 @@
+/* Media Queries for CS Agent Web App */
+/* Responsive breakpoints for mobile, tablet, and desktop */
+
+/* Mobile phones - portrait */
+@media only screen and (max-width: 480px) {
+  /* Global mobile styles */
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 10px;
+    max-width: 100%;
+  }
+
+  /* Header adjustments */
+  .header {
+    flex-direction: column;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Filter bar mobile layout */
+  .filter-bar {
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .filter-item {
+    width: 100%;
+  }
+
+  .filter-item select,
+  .filter-item input {
+    width: 100%;
+  }
+
+  /* Dashboard mobile layout */
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .metric-card {
+    padding: 15px;
+  }
+
+  .metric-value {
+    font-size: 1.8rem;
+  }
+
+  .chart-container {
+    height: 250px;
+    padding: 10px;
+  }
+
+  /* Table responsive */
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  /* Client cards mobile */
+  .client-card {
+    padding: 15px;
+    margin-bottom: 10px;
+  }
+
+  .client-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .client-metrics {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Button adjustments */
+  button {
+    padding: 10px 15px;
+    font-size: 14px;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  /* Modal adjustments */
+  .modal-content {
+    width: 95%;
+    margin: 10px;
+    padding: 15px;
+  }
+
+  /* Navigation tabs */
+  .tabs {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .tab-button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 0;
+  }
+
+  /* Search bar */
+  .search-container {
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* Dropdown menus */
+  .dropdown {
+    width: 100%;
+  }
+
+  .dropdown-menu {
+    width: 100%;
+    position: relative;
+  }
+
+  /* Cards and panels */
+  .card {
+    margin: 10px 0;
+    padding: 15px;
+  }
+
+  /* Sidebar navigation */
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+    width: 80%;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Pagination */
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pagination-button {
+    margin: 2px;
+    padding: 5px 10px;
+  }
+
+  /* Forms */
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-label {
+    margin-bottom: 5px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* Loading states */
+  .loading-spinner {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Error messages */
+  .error-message {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* Success messages */
+  .success-message {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* Info boxes */
+  .info-box {
+    padding: 10px;
+    margin: 10px 0;
+  }
+
+  /* Progress bars */
+  .progress-bar-container {
+    height: 20px;
+  }
+
+  /* Tooltips */
+  .tooltip {
+    max-width: 200px;
+    font-size: 12px;
+  }
+
+  /* Badges */
+  .badge {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  /* Icons */
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* List items */
+  .list-item {
+    padding: 10px;
+    margin-bottom: 5px;
+  }
+
+  /* Grid layouts */
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Flex layouts */
+  .flex-row {
+    flex-direction: column;
+  }
+
+  /* Spacing utilities */
+  .mt-4 { margin-top: 15px; }
+  .mb-4 { margin-bottom: 15px; }
+  .pt-4 { padding-top: 15px; }
+  .pb-4 { padding-bottom: 15px; }
+}
+
+/* Mobile phones - landscape and small tablets */
+@media only screen and (min-width: 481px) and (max-width: 768px) {
+  /* Header adjustments */
+  .header {
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  /* Filter bar tablet layout */
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .filter-item {
+    flex: 1 1 45%;
+  }
+
+  /* Dashboard tablet layout */
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Client cards tablet */
+  .client-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Table adjustments */
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  /* Modal adjustments */
+  .modal-content {
+    width: 90%;
+    max-width: 600px;
+  }
+
+  /* Navigation tabs */
+  .tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab-button {
+    flex: 1 1 auto;
+    min-width: 100px;
+  }
+
+  /* Cards grid */
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  /* Button groups */
+  .button-group {
+    flex-wrap: wrap;
+  }
+
+  .button-group button {
+    flex: 1 1 auto;
+    min-width: 100px;
+  }
+
+  /* Charts */
+  .chart-container {
+    height: 300px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 250px;
+  }
+
+  /* Forms */
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-col {
+    width: 100%;
+  }
+
+  /* Grid layouts */
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Spacing utilities */
+  .mt-5 { margin-top: 20px; }
+  .mb-5 { margin-bottom: 20px; }
+  .pt-5 { padding-top: 20px; }
+  .pb-5 { padding-bottom: 20px; }
+}
+
+/* Tablets and small laptops */
+@media only screen and (min-width: 769px) and (max-width: 1024px) {
+  /* Container adjustments */
+  .container {
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  /* Dashboard layout */
+  .dashboard-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* Client metrics */
+  .client-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .filter-item {
+    flex: 1 1 30%;
+  }
+
+  /* Table adjustments */
+  table {
+    font-size: 15px;
+  }
+
+  /* Modal */
+  .modal-content {
+    width: 80%;
+    max-width: 800px;
+  }
+
+  /* Cards grid */
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Charts */
+  .chart-container {
+    height: 350px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 280px;
+  }
+
+  /* Grid layouts */
+  .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large screens and desktops */
+@media only screen and (min-width: 1025px) and (max-width: 1440px) {
+  /* Container */
+  .container {
+    max-width: 1200px;
+  }
+
+  /* Dashboard grid */
+  .dashboard-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Client metrics */
+  .client-metrics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Cards grid */
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Extra large screens */
+@media only screen and (min-width: 1441px) {
+  /* Container */
+  .container {
+    max-width: 1400px;
+  }
+
+  /* Dashboard grid */
+  .dashboard-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* Client metrics */
+  .client-metrics {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* Cards grid */
+  .cards-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Print styles */
+@media print {
+  /* Hide unnecessary elements */
+  .header-actions,
+  .filter-bar,
+  .sidebar,
+  .pagination,
+  button {
+    display: none !important;
+  }
+
+  /* Adjust layout for printing */
+  .container {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Tables */
+  table {
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  /* Cards */
+  .card {
+    page-break-inside: avoid;
+  }
+}
+
+/* High DPI screens */
+@media only screen and (-webkit-min-device-pixel-ratio: 2),
+       only screen and (min-resolution: 192dpi) {
+  /* Sharper borders and shadows */
+  .card {
+    border-width: 0.5px;
+  }
+
+  .shadow {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  /* Add dark mode styles if needed */
+  .auto-dark {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  button,
+  a,
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Remove hover effects */
+  button:hover,
+  a:hover {
+    background-color: inherit;
+  }
+}
+
+/* Orientation specific styles */
+@media only screen and (orientation: landscape) and (max-width: 768px) {
+  /* Adjust layout for landscape mobile */
+  .header {
+    padding: 10px 20px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media only screen and (orientation: portrait) and (max-width: 768px) {
+  /* Ensure single column layout in portrait */
+  .dashboard-grid,
+  .cards-grid,
+  .client-metrics {
+    grid-template-columns: 1fr;
+  }
+}

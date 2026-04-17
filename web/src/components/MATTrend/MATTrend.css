@@ -1,0 +1,168 @@
+.mat-trend-container {
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.mat-trend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.mat-trend-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Statistics Cards - matching MAU style */
+.mat-statistics {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 15px;
+  min-width: 150px;
+}
+
+.stat-card.mom-trends-card {
+  flex: 2;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.stat-value.growth-positive {
+  color: #4caf50;
+}
+
+.stat-value.growth-negative {
+  color: #f44336;
+}
+
+/* Month-over-Month Trends Table */
+.mom-trends-table {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  margin-top: 8px;
+}
+
+.mom-trend-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mom-period {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.mom-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mom-value.growth-positive {
+  color: #4caf50;
+}
+
+.mom-value.growth-negative {
+  color: #f44336;
+}
+
+/* Chart Container */
+.chart-container {
+  background: white;
+  border-radius: 4px;
+  padding: 10px;
+  position: relative;
+}
+
+/* Copied Notification */
+.copied-notification {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #4caf50;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tooltip */
+.mat-custom-tooltip {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mat-custom-tooltip .label {
+  font-weight: 600;
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.mat-custom-tooltip .value {
+  margin: 0;
+  color: #8884d8;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mat-statistics {
+    flex-direction: column;
+  }
+  
+  .mom-trends-table {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .mom-trend-row {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
