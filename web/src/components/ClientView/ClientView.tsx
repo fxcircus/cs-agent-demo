@@ -65,11 +65,11 @@ export const ClientView: React.FC<ClientViewProps> = ({
   // Define all available usage metrics
   const availableUsageMetrics = [
     'SSO',
-    'MultiApps',
-    'Custom loginBox',
-    'Hierarchies',
-    'Plans',
-    'Features',
+    'Applications',
+    'Custom login UI',
+    'Sub organizations',
+    'Plan catalog',
+    'Entitlements',
     'Feature flags',
     'Custom roles',
     'Breached password',
@@ -82,23 +82,23 @@ export const ClientView: React.FC<ClientViewProps> = ({
     'Device fingerprint',
     'Impossible travel',
     'Stale user',
-    'Email credibility',
-    'Session management per tenant',
+    'Email verification',
+    'Tenant session policies',
     'Invite links',
     'Groups',
-    'Federation User Pool'
+    'User federation'
   ];
-  
+
   // Define the desired order for metrics display
   const metricDisplayOrder = [
     'MAU',
-    'MAT', 
+    'MAT',
     'SSO',
-    'MultiApps',
-    'Custom_loginBox',
-    'Hierarchies',
-    'Plans',
-    'Features',
+    'Applications',
+    'Custom_login_UI',
+    'Sub_organizations',
+    'Plan_catalog',
+    'Entitlements',
     'Feature_flags',
     'Custom_roles',
     'Breached_password',
@@ -111,11 +111,11 @@ export const ClientView: React.FC<ClientViewProps> = ({
     'Device_fingerprint',
     'Impossible_travel',
     'Stale_user',
-    'Email_credibility',
-    'Session_management_per_tenant',
+    'Email_verification',
+    'Tenant_session_policies',
     'Invite_links',
     'Groups',
-    'Federation_User_Pool',
+    'User_federation',
     // Additional metrics not in the requested order (will appear at the end)
     'SCIM',
     'MFA',
@@ -472,8 +472,8 @@ export const ClientView: React.FC<ClientViewProps> = ({
           // Check across all environments for this client
           return clientData.some(row => {
             const useValue = parseFloat(row[metricKey] as string);
-            // Special case: MultiApps needs to be > 1, all others > 0
-            const threshold = metric === 'MultiApps' ? 1 : 0;
+            // Special case: Applications needs to be > 1 (one app is the default), all others > 0
+            const threshold = metric === 'Applications' ? 1 : 0;
             return !isNaN(useValue) && useValue > threshold;
           });
         });

@@ -95,7 +95,7 @@ flowchart LR
 
 ## What was *not* changed
 
-The React UI components, the CSV schema, the breach-detection semantics, the contract-vs-usage triplet logic, the per-plan feature entitlement matrix, and the MAU/MAT trend visualization are all identical to the production code. Interviewers looking at the frontend are looking at the real thing — only the data underneath and the auth wrapper around it are simulated.
+The React UI components, the breach-detection semantics, the contract-vs-usage triplet logic, the per-plan feature entitlement matrix, and the MAU/MAT trend visualization are structurally identical to the production code. Metric **column names** have been renamed to generic CIAM terms (e.g. Frontegg's "MultiApps" → "Applications", "Custom loginBox" → "Custom login UI") so the schema reads as vendor-neutral, but the layout — base fields → per-metric `PAID`/`USE`/`DIFF` triplets → `Emails` / `MAU_TREND` / `MAT_TREND` trailing block — is unchanged. Interviewers looking at the frontend are looking at the real thing; only the data underneath, the metric terminology, and the auth wrapper around it are genericized or simulated.
 
 ---
 

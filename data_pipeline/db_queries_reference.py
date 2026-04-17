@@ -65,8 +65,9 @@ MAIN_DB_QUERIES = {
     "multi_apps": """
         SELECT COUNT(*) AS apps FROM <apps_table> WHERE vendor_id = %(vendor_id)s;
     """,
-    # ... ~20 more queries covering hierarchies, groups, invite_links, plans,
-    #     concurrent_sessions, and a boolean check per security feature.
+    # ... ~20 more queries covering sub-organizations, groups, invite_links,
+    #     the plan catalog, concurrent_sessions, and a boolean check per
+    #     security feature.
 }
 
 

@@ -10,6 +10,7 @@ This repo is a **demo/portfolio** version of a production system I built. All co
 
 ![Dashboard](docs/screenshots/dashboard.png)
 ![Client View](docs/screenshots/client_view.png)
+![Client Detail](docs/screenshots/client_detail.png)
 ![CSM View](docs/screenshots/csm_view.png)
 
 ---

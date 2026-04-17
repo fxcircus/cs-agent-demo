@@ -24,39 +24,38 @@ def load_plan_defaults() -> dict:
         return json.load(f)["plans"]
 
 
-# CSV column order for features. Each entry: (csv_prefix, plan_defaults_key, numeric_default_if_true)
-# - If numeric_default_if_true is not None, "true" in plan_defaults means that numeric limit.
-# - For pure booleans, PAID becomes 1 or 0.
+# CSV column order for features. Each entry: (csv_prefix, plan_defaults_key, is_boolean)
+# - If is_boolean=True, PAID becomes 1 or 0 based on plan_defaults entry.
+# - If is_boolean=False, the value is numeric (count or limit).
 FEATURE_COLUMNS: List[Tuple[str, str | None, bool]] = [
     # csv prefix, plan_defaults key (None means always 0), is_boolean
-    ("MultiApps",                        None,                         False),
-    ("Hierarchies",                      "hierarchies",                False),
-    ("Features",                         "features",                   False),
-    ("Plans",                            "plans",                      False),
-    ("Feature_flags",                    "featureFlags",               False),
-    ("Bot_detection",                    "botDetection",               True),
-    ("Device_fingerprint",               "deviceFingerprint",          True),
-    ("Brute_force",                      "bruteForceProtection",       True),
-    ("Breached_password",                "breachedPassword",           True),
-    ("Impossible_travel",                "impossibleTravel",           True),
-    ("Suspicious_IPs",                   "suspiciousIPs",              True),
-    ("Stale_user",                       "staleUsers",                 True),
-    ("Email_credibility",                "emailCredibilityCheck",      True),
-    ("Whitelabel",                       "whiteLabelMode",             True),
-    ("Federation_User_Pool",             "federationUserPool",         True),
-    ("MFA",                              "mfa",                        False),
-    ("Custom_roles",                     "customRoles",                False),
-    ("Seats",                            None,                         False),
-    ("Force_relogin",                    None,                         True),
-    ("Concurrent_sessions",              None,                         False),
-    ("Session_management_per_tenant",    "sessionManagementPerTenant", True),
-    ("Invite_links",                     "inviteLinks",                False),
-    ("Groups",                           "userGroups",                 False),
-    ("Custom_loginBox",                  "customLoginBox",             True),
-    ("IP_Domain_Restrictions",           "ipDomainRestrictions",       True),
+    ("Applications",                     None,                      False),
+    ("Sub_organizations",                "subOrganizations",        False),
+    ("Entitlements",                     "entitlements",            False),
+    ("Plan_catalog",                     "planCatalog",             False),
+    ("Feature_flags",                    "featureFlags",            False),
+    ("Bot_detection",                    "botDetection",            True),
+    ("Device_fingerprint",               "deviceFingerprint",       True),
+    ("Brute_force",                      "bruteForceProtection",    True),
+    ("Breached_password",                "breachedPassword",        True),
+    ("Impossible_travel",                "impossibleTravel",        True),
+    ("Suspicious_IPs",                   "suspiciousIPs",           True),
+    ("Stale_user",                       "staleUsers",              True),
+    ("Email_verification",               "emailVerification",       True),
+    ("Whitelabel",                       "whiteLabelMode",          True),
+    ("User_federation",                  "userFederation",          True),
+    ("MFA",                              "mfa",                     False),
+    ("Custom_roles",                     "customRoles",             False),
+    ("Seats",                            None,                      False),
+    ("Force_relogin",                    None,                      True),
+    ("Concurrent_sessions",              None,                      False),
+    ("Tenant_session_policies",          "tenantSessionPolicies",   True),
+    ("Invite_links",                     "inviteLinks",             False),
+    ("Groups",                           "userGroups",              False),
+    ("Custom_login_UI",                  "customLoginUI",           True),
+    ("IP_Domain_Restrictions",           "ipDomainRestrictions",    True),
 ]
 
-# Numeric metrics appear as their own top-level block before the feature columns.
 NUMERIC_HEADER_METRICS = [
     ("MAU",  "mau"),
     ("MAT",  "mat"),
@@ -85,14 +84,12 @@ def _resolve_paid(
         val = plan_defaults.get(plan, {}).get(defaults_key, False)
         return 1 if val else 0
 
-    # Numeric column: prefer explicit contract_numeric if given.
     if contract_numeric is not None:
         return int(contract_numeric)
     if defaults_key is None:
         return 0
     val = plan_defaults.get(plan, {}).get(defaults_key, 0)
     if val == "unlimited":
-        # For "unlimited" plans we represent as a large integer so DIFF stays negative.
         return 99999
     if isinstance(val, bool):
         return 1 if val else 0
@@ -112,7 +109,6 @@ def compute_company_row(company: dict, plan_defaults: dict) -> Tuple[Dict[str, s
     row: Dict[str, str] = {}
     is_breaching = False
 
-    # Numeric top-level metrics
     for prefix, key in NUMERIC_HEADER_METRICS:
         paid = int(contract.get(key, 0))
         used = int(usage.get(key, 0))
@@ -123,19 +119,19 @@ def compute_company_row(company: dict, plan_defaults: dict) -> Tuple[Dict[str, s
         if diff > 0 and paid > 0:
             is_breaching = True
 
-    # Map CSV prefix -> contract/usage key for numeric feature columns
+    # Map CSV prefix -> fixture contract/usage key for numeric feature columns.
     numeric_key_map = {
-        "MultiApps": "multi_apps",
-        "Hierarchies": "hierarchies",
-        "Features": "features",
-        "Plans": "plans",
-        "Feature_flags": "feature_flags",
-        "MFA": "mfa",
-        "Custom_roles": "custom_roles",
-        "Seats": "seats",
-        "Concurrent_sessions": "concurrent_sessions",
-        "Invite_links": "invite_links",
-        "Groups": "groups",
+        "Applications":         "applications",
+        "Sub_organizations":    "sub_organizations",
+        "Entitlements":         "entitlements",
+        "Plan_catalog":         "plan_catalog",
+        "Feature_flags":        "feature_flags",
+        "MFA":                  "mfa",
+        "Custom_roles":         "custom_roles",
+        "Seats":                "seats",
+        "Concurrent_sessions":  "concurrent_sessions",
+        "Invite_links":         "invite_links",
+        "Groups":               "groups",
     }
 
     for prefix, defaults_key, is_boolean in FEATURE_COLUMNS:
@@ -148,7 +144,6 @@ def compute_company_row(company: dict, plan_defaults: dict) -> Tuple[Dict[str, s
             if override_used is not None:
                 used = 1 if override_used else 0
             else:
-                # Boolean features are "used" if paid (assume customer exercises what they pay for)
                 used = paid
             diff = used - paid
         else:
@@ -161,7 +156,6 @@ def compute_company_row(company: dict, plan_defaults: dict) -> Tuple[Dict[str, s
         row[f"{prefix}_USE"] = str(used)
         row[f"{prefix}_DIFF"] = str(diff)
 
-        # Any feature used without entitlement, OR numeric usage exceeds paid (excluding unlimited)
         if is_boolean and used == 1 and paid == 0:
             is_breaching = True
         elif not is_boolean and paid > 0 and paid < 99999 and diff > 0:
@@ -171,11 +165,11 @@ def compute_company_row(company: dict, plan_defaults: dict) -> Tuple[Dict[str, s
 
 
 def _override_key(prefix: str) -> str:
-    """Map a CSV prefix to the key used in feature_overrides JSON."""
+    """Map a CSV prefix to the key used in fixture `feature_overrides`."""
     mapping = {
         "Whitelabel": "whitelabel",
-        "Federation_User_Pool": "federationUserPool",
-        "Custom_loginBox": "customLoginBox",
+        "User_federation": "userFederation",
+        "Custom_login_UI": "customLoginUI",
         "Bot_detection": "botDetection",
         "Device_fingerprint": "deviceFingerprint",
         "Brute_force": "bruteForceProtection",
@@ -183,8 +177,8 @@ def _override_key(prefix: str) -> str:
         "Impossible_travel": "impossibleTravel",
         "Suspicious_IPs": "suspiciousIPs",
         "Stale_user": "staleUsers",
-        "Email_credibility": "emailCredibilityCheck",
-        "Session_management_per_tenant": "sessionManagementPerTenant",
+        "Email_verification": "emailVerification",
+        "Tenant_session_policies": "tenantSessionPolicies",
         "IP_Domain_Restrictions": "ipDomainRestrictions",
         "Force_relogin": "forceRelogin",
     }
